@@ -1,0 +1,81 @@
+import React, { useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { motion } from "framer-motion";
+
+export default function WSCDebateTool() {
+  const [motionText, setMotionText] = useState("");
+  const [side, setSide] = useState("proposition");
+  const [response, setResponse] = useState("");
+
+  const generateResponse = () => {
+    if (!motionText) return;
+
+    const base = `Motion: ${motionText}\n\n`;
+
+    const propTemplate = `Proposition Strategy:\n1. Define key terms clearly and narrowly.\n2. Argue impact: Why does this matter globally?\n3. Provide 2 strong examples (real or hypothetical).\n4. Weigh impacts: why your side matters more.\n\nQuick POIs to ask Opposition:\n- What is your alternative?\n- How do you solve the root cause?\n- What about long-term consequences?`;
+
+    const oppTemplate = `Opposition Strategy:\n1. Challenge definitions.\n2. Provide counter-model or harm analysis.\n3. Attack feasibility.\n4. Weigh harms vs benefits.\n\nQuick POIs to ask Proposition:\n- Where is your evidence?\n- How will this realistically be implemented?\n- Who pays the cost?`;
+
+    setResponse(base + (side === "proposition" ? propTemplate : oppTemplate));
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-6">
+      <motion.h1
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="text-3xl font-bold mb-6 text-center"
+      >
+        World Scholars' Cup Debate Quick Tool
+      </motion.h1>
+
+      <div className="grid md:grid-cols-2 gap-6">
+        <Card className="rounded-2xl shadow-lg">
+          <CardContent className="p-6 space-y-4">
+            <h2 className="text-xl font-semibold">Enter Motion</h2>
+            <Textarea
+              placeholder="Type your debate motion here..."
+              value={motionText}
+              onChange={(e) => setMotionText(e.target.value)}
+            />
+
+            <div className="flex gap-4">
+              <Button
+                variant={side === "proposition" ? "default" : "outline"}
+                onClick={() => setSide("proposition")}
+                className="rounded-2xl"
+              >
+                Proposition
+              </Button>
+              <Button
+                variant={side === "opposition" ? "default" : "outline"}
+                onClick={() => setSide("opposition")}
+                className="rounded-2xl"
+              >
+                Opposition
+              </Button>
+            </div>
+
+            <Button onClick={generateResponse} className="w-full rounded-2xl">
+              Generate Quick Strategy
+            </Button>
+          </CardContent>
+        </Card>
+
+        <Card className="rounded-2xl shadow-lg">
+          <CardContent className="p-6 space-y-4">
+            <h2 className="text-xl font-semibold">Quick Output</h2>
+            <Textarea
+              value={response}
+              readOnly
+              className="min-h-[300px]"
+            />
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
